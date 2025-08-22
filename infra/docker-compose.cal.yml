@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: cal
+      POSTGRES_PASSWORD: cal_password
+      POSTGRES_DB: cal
+    volumes:
+      - cal_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - cal_redis_data:/data
+
+  cal:
+    image: calcom/cal.com:latest
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      # Banco e cache
+      DATABASE_URL: postgres://cal:cal_password@db:5432/cal
+      REDIS_URL: redis://redis:6379
+
+      # URLs públicas
+      NEXT_PUBLIC_WEBAPP_URL: https://agenda.seudominio.com
+      NEXTAUTH_URL: https://agenda.seudominio.com
+
+      # Segredos
+      NEXTAUTH_SECRET: changeme_nextauth_secret
+      ENCRYPTION_KEY: changeme_32_chars_encryption_key_1234
+
+      # SMTP (ajuste conforme seu provedor)
+      SMTP_HOST: smtp.sendgrid.net
+      SMTP_PORT: 587
+      SMTP_USER: apikey
+      SMTP_PASSWORD: your_smtp_password
+      SMTP_FROM: no-reply@seudominio.com
+
+      # Integrações de pagamento (exemplos)
+      STRIPE_SECRET_KEY: sk_live_or_test
+      STRIPE_WEBHOOK_SECRET: whsec_xxx
+      PAYPAL_CLIENT_ID: your_paypal_id
+      PAYPAL_CLIENT_SECRET: your_paypal_secret
+
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+
+volumes:
+  cal_db_data:
+  cal_redis_data:
+
+# Observações:
+# - Valide a lista de variáveis do Cal.com na versão utilizada.
+# - Coloque segredos reais via .env e não comite neste arquivo em produção.
+

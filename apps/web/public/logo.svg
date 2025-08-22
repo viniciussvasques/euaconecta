@@ -1,0 +1,16 @@
+<svg width="180" height="36" viewBox="0 0 180 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EUA Conecta">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
+    <circle cx="18" cy="18" r="12" fill="url(#g)" opacity="0.15" />
+    <path d="M10 18c0-4.418 3.582-8 8-8h2" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+    <path d="M26 18c0 4.418-3.582 8-8 8h-2" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M14 18h12" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+    <text x="40" y="24" font-family="Inter, system-ui, Arial" font-size="18" font-weight="700" fill="#0F172A">EUA <tspan fill="#2563EB">Conecta</tspan></text>
+  </g>
+</svg>
+
